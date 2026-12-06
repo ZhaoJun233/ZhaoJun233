@@ -1,0 +1,296 @@
+<!-- Motion Prompt #095 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#095 -->
+<!-- Motion Prompt #005 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#005 -->
+<!-- Motion Prompt #004 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#004 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="220" viewBox="0 0 840 220" fill="none" role="img" aria-label="ZhaoJun233 contribution activity">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="840" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+    <linearGradient id="ruleGrad" x1="34" y1="0" x2="278" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" />
+      <stop offset="68%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="368" y1="0" x2="804" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="52%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0" y1="66" x2="0" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.00" />
+    </linearGradient>
+    <radialGradient id="b1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="b2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB923C" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FB923C" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="b3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.153" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="b4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="0.5" y="0.5" width="839" height="219" rx="16" />
+    </clipPath>
+    <!-- #005 Mask reveal clip regions above & below the divider line (y = 109) -->
+    <clipPath id="clipTitleUp">
+      <rect x="30" y="54" width="290" height="52" />
+    </clipPath>
+    <clipPath id="clipSubDown">
+      <rect x="30" y="112" width="290" height="32" />
+    </clipPath>
+    <!-- Synced left-to-right clip so gradient area never races ahead of the #004 curve tip -->
+    <clipPath id="clipAreaSweep">
+      <rect class="area-sweep" x="368" y="60" width="438" height="118" />
+    </clipPath>
+  </defs>
+
+  <style><![CDATA[
+    /* #095 Animated gradient (4.8s seamless elliptical orbits, start phases 0, 2.1, 4.2, 1.0 rad) */
+    @keyframes drift1 {
+  0% { transform: translate(56px, 0px); }
+  8.33% { transform: translate(48.5px, 12px); }
+  16.67% { transform: translate(28px, 20.8px); }
+  25% { transform: translate(0px, 24px); }
+  33.33% { transform: translate(-28px, 20.8px); }
+  41.67% { transform: translate(-48.5px, 12px); }
+  50% { transform: translate(-56px, 0px); }
+  58.33% { transform: translate(-48.5px, -12px); }
+  66.67% { transform: translate(-28px, -20.8px); }
+  75% { transform: translate(0px, -24px); }
+  83.33% { transform: translate(28px, -20.8px); }
+  91.67% { transform: translate(48.5px, -12px); }
+  100% { transform: translate(56px, 0px); }
+}
+    @keyframes drift2 {
+  0% { transform: translate(-24.2px, 25.9px); }
+  8.33% { transform: translate(-41.7px, 14.9px); }
+  16.67% { transform: translate(-48px, -0.2px); }
+  25% { transform: translate(-41.4px, -15.1px); }
+  33.33% { transform: translate(-23.8px, -26.1px); }
+  41.67% { transform: translate(0.3px, -30px); }
+  50% { transform: translate(24.2px, -25.9px); }
+  58.33% { transform: translate(41.7px, -14.9px); }
+  66.67% { transform: translate(48px, 0.2px); }
+  75% { transform: translate(41.4px, 15.1px); }
+  83.33% { transform: translate(23.8px, 26.1px); }
+  91.67% { transform: translate(-0.3px, 30px); }
+  100% { transform: translate(-24.2px, 25.9px); }
+}
+    @keyframes drift3 {
+  0% { transform: translate(-30.4px, -20.9px); }
+  8.33% { transform: translate(0.7px, -24px); }
+  16.67% { transform: translate(31.6px, -20.6px); }
+  25% { transform: translate(54px, -11.8px); }
+  33.33% { transform: translate(62px, 0.3px); }
+  41.67% { transform: translate(53.3px, 12.2px); }
+  50% { transform: translate(30.4px, 20.9px); }
+  58.33% { transform: translate(-0.7px, 24px); }
+  66.67% { transform: translate(-31.6px, 20.6px); }
+  75% { transform: translate(-54px, 11.8px); }
+  83.33% { transform: translate(-62px, -0.3px); }
+  91.67% { transform: translate(-53.3px, -12.2px); }
+  100% { transform: translate(-30.4px, -20.9px); }
+}
+    @keyframes drift4 {
+  0% { transform: translate(21.6px, 23.6px); }
+  8.33% { transform: translate(1.9px, 28px); }
+  16.67% { transform: translate(-18.3px, 24.9px); }
+  25% { transform: translate(-33.7px, 15.1px); }
+  33.33% { transform: translate(-40px, 1.3px); }
+  41.67% { transform: translate(-35.5px, -12.8px); }
+  50% { transform: translate(-21.6px, -23.6px); }
+  58.33% { transform: translate(-1.9px, -28px); }
+  66.67% { transform: translate(18.3px, -24.9px); }
+  75% { transform: translate(33.7px, -15.1px); }
+  83.33% { transform: translate(40px, -1.3px); }
+  91.67% { transform: translate(35.5px, 12.8px); }
+  100% { transform: translate(21.6px, 23.6px); }
+}
+    .blob-1 { animation: drift1 9.6s linear infinite; }
+    .blob-2 { animation: drift2 9.6s linear infinite; }
+    .blob-3 { animation: drift3 9.6s linear infinite; }
+    .blob-4 { animation: drift4 9.6s linear infinite; }
+
+    /* #005 Mask reveal (play once and stay: divider 0.1-0.5s eIO, title 0.35-1.0s eOut5, sub 0.55-1.15s eOut5) */
+    @keyframes ruleExpand {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes maskSlideUp {
+      from { transform: translateY(48px); }
+      to { transform: translateY(0); }
+    }
+    @keyframes maskSlideDown {
+      from { transform: translateY(-28px); }
+      to { transform: translateY(0); }
+    }
+    .mask-rule {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: ruleExpand 0.40s cubic-bezier(0.65, 0, 0.35, 1) 0.10s both;
+    }
+    .mask-title {
+      animation: maskSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+    .mask-sub {
+      animation: maskSlideDown 0.60s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+    }
+
+    /* #004 Line draw (play once and stay: axes 0.08-0.70s, curve 0.40-1.95s eIO, peak ring 2.20-2.80s eIO) */
+    @keyframes drawAxis {
+      from { stroke-dashoffset: 546; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes drawCurve {
+      from { stroke-dashoffset: 633; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes drawRing {
+      from { stroke-dashoffset: 70; opacity: 0; }
+      10% { opacity: 1; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .axis-draw {
+      stroke-dasharray: 546;
+      animation: drawAxis 0.62s cubic-bezier(0.65, 0, 0.35, 1) 0.08s both;
+    }
+    .curve-draw {
+      stroke-dasharray: 633;
+      animation: drawCurve 1.55s cubic-bezier(0.65, 0, 0.35, 1) 0.40s both;
+    }
+    @keyframes sweepX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .area-sweep {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: sweepX 1.55s cubic-bezier(0.65, 0, 0.35, 1) 0.40s both;
+    }
+    .area-fade {
+      animation: fadeIn 0.80s cubic-bezier(0.33, 1, 0.68, 1) 0.55s both;
+    }
+    .peak-ring {
+      stroke-dasharray: 70;
+      animation: drawRing 0.60s cubic-bezier(0.65, 0, 0.35, 1) 2.20s both;
+    }
+    .peak-badge {
+      animation: fadeIn 0.40s cubic-bezier(0.33, 1, 0.68, 1) 2.35s both;
+    }
+    .meta-fade {
+      animation: fadeIn 0.50s cubic-bezier(0.33, 1, 0.68, 1) 0.90s both;
+    }
+    .live-dot {
+      animation: pulseDot 3.2s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob-1, .blob-2, .blob-3, .blob-4, .mask-rule, .mask-title, .mask-sub,
+      .axis-draw, .curve-draw, .area-sweep, .area-fade, .peak-ring, .peak-badge, .meta-fade, .live-dot {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  ]]></style>
+
+  <!-- Card frame & ambient gradient canvas -->
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="840" height="220" fill="url(#cardBg)" />
+    <circle class="blob-1" cx="136" cy="54" r="196" fill="url(#b1)" />
+    <circle class="blob-2" cx="290" cy="184" r="170" fill="url(#b2)" />
+    <circle class="blob-3" cx="628" cy="48" r="210" fill="url(#b3)" />
+    <circle class="blob-4" cx="760" cy="178" r="175" fill="url(#b4)" />
+    <line x1="20" y1="1.2" x2="820" y2="1.2" stroke="rgba(255, 255, 255, 0.90)" stroke-width="1" />
+  </g>
+  <rect x="0.5" y="0.5" width="839" height="219" rx="16" stroke="rgba(15, 23, 42, 0.11)" stroke-width="1" />
+
+  <!-- Subtle vertical divider separating identity & trend chart -->
+  <line x1="330" y1="28" x2="330" y2="192" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+
+  <!-- Left panel: Identity + Mask Reveal -->
+  <g>
+    <rect x="34" y="26" width="174" height="22" rx="11" fill="rgba(2, 132, 199, 0.08)" stroke="rgba(2, 132, 199, 0.22)" stroke-width="1" />
+    <circle class="live-dot" cx="47" cy="37" r="3" fill="#0284C7" />
+    <text x="58" y="40.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="500" letter-spacing="0.9" fill="#0284C7">TELEMETRY · UTC+8</text>
+
+    <g clip-path="url(#clipTitleUp)">
+      <g class="mask-title">
+        <text x="34" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700" letter-spacing="-0.6" fill="#0F172A">ZhaoJun233</text>
+        <text x="214" y="95" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="500" fill="#64748B">233昭</text>
+      </g>
+    </g>
+
+    <rect class="mask-rule" x="34" y="108" width="256" height="2" rx="1" fill="url(#ruleGrad)" />
+
+    <g clip-path="url(#clipSubDown)">
+      <text class="mask-sub" x="34" y="131" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="400" fill="#475569">在代码与海风之间记录生活</text>
+    </g>
+
+    <!-- Compact bottom metadata -->
+    <g class="meta-fade">
+      <text x="34" y="168" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.8" fill="#64748B">12M CONTRIBUTIONS</text>
+      <text x="34" y="191" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="21" font-weight="700" fill="#0F172A">907</text>
+      <text x="176" y="168" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" letter-spacing="0.8" fill="#64748B">SITE</text>
+      <text x="176" y="190" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="500" fill="#0284C7">zhao233.xyz</text>
+    </g>
+  </g>
+
+  <!-- Right panel: 12-Month Contribution Curve (#004 Line Draw) -->
+  <g>
+    <text x="368" y="34" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#475569">CONTRIBUTION CADENCE</text>
+    <text x="804" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B">LAST 12 MONTHS · 84 ACTIVE DAYS</text>
+
+    
+      <line x1="368" y1="139.7" x2="804" y2="139.7" stroke="rgba(15, 23, 42, 0.07)" stroke-width="1" stroke-dasharray="3 4" />
+      <text x="358" y="142.7" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748B">116</text>
+    
+      <line x1="368" y1="103.4" x2="804" y2="103.4" stroke="rgba(15, 23, 42, 0.07)" stroke-width="1" stroke-dasharray="3 4" />
+      <text x="358" y="106.4" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748B">231</text>
+    
+      <line x1="368" y1="66" x2="804" y2="66" stroke="rgba(15, 23, 42, 0.07)" stroke-width="1" stroke-dasharray="3 4" />
+      <text x="358" y="69" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748B">350</text>
+    
+
+    <!-- L-shaped axis -->
+    <path class="axis-draw" d="M 368 62 L 368 176 L 804 176" stroke="rgba(15, 23, 42, 0.28)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Area gradient fill synced with curve sweep -->
+    <g clip-path="url(#clipAreaSweep)">
+      <path class="area-fade" d="M 368 176 C 374.61 176, 394.42 176, 407.64 176 C 420.85 176, 434.06 176, 447.27 176 C 460.48 176, 473.7 176, 486.91 176 C 500.12 175.95, 513.33 176, 526.55 175.69 C 539.76 173.43, 552.97 171.34, 566.18 162.49 C 579.39 153.63, 592.61 120.79, 605.82 122.57 C 619.03 124.35, 632.24 176, 645.45 173.17 C 658.67 166, 671.88 85.33, 685.09 79.51 C 698.3 73.7, 711.52 134.2, 724.73 138.29 C 737.94 142.37, 751.15 99.21, 764.36 104.03 C 777.58 108.85, 797.39 156.67, 804 167.2 L 804 176 L 368 176 Z" fill="url(#areaGrad)" />
+    </g>
+
+    <!-- Main smooth curve -->
+    <path class="curve-draw" d="M 368 176 C 374.61 176, 394.42 176, 407.64 176 C 420.85 176, 434.06 176, 447.27 176 C 460.48 176, 473.7 176, 486.91 176 C 500.12 175.95, 513.33 176, 526.55 175.69 C 539.76 173.43, 552.97 171.34, 566.18 162.49 C 579.39 153.63, 592.61 120.79, 605.82 122.57 C 619.03 124.35, 632.24 176, 645.45 173.17 C 658.67 166, 671.88 85.33, 685.09 79.51 C 698.3 73.7, 711.52 134.2, 724.73 138.29 C 737.94 142.37, 751.15 99.21, 764.36 104.03 C 777.58 108.85, 797.39 156.67, 804 167.2" stroke="url(#lineGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Peak marker ring (drawn clockwise from top, #004) -->
+    <circle class="peak-badge" cx="685.09" cy="79.51" r="4" fill="#E11D48" stroke="#FFFFFF" stroke-width="1.8" />
+    <circle class="peak-ring" cx="685.09" cy="79.51" r="11" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" transform="rotate(-90 685.09 79.51)" />
+
+    <!-- Peak callout pill -->
+    <g class="peak-badge">
+      <rect x="539.09" y="68.51" width="128" height="22" rx="11" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.11)" stroke-width="1" />
+      <text x="603.09" y="83.01" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#0F172A">PEAK Sep · 307</text>
+    </g>
+
+    <text x="368" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#64748B">Jan</text><text x="447.27" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#64748B">Mar</text><text x="526.55" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#64748B">May</text><text x="605.82" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#64748B">Jul</text><text x="685.09" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#0284C7">Sep</text><text x="764.36" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#64748B">Nov</text><text x="804" y="194" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="400" fill="#64748B">Dec</text>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+<!-- Motion Prompt #230 stagger timing · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#230 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="238" viewBox="0 0 412 238" fill="none" role="img" aria-label="ZhaoJun233 activity telemetry overview">
+  <defs>
+    <linearGradient id="bgOv" x1="0" y1="0" x2="412" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F8FAFC" />
+    </linearGradient>
+    <clipPath id="clipOv">
+      <rect x="0.5" y="0.5" width="411" height="237" rx="16" />
+    </clipPath>
+  </defs>
+
+  <style><![CDATA[
+    @keyframes metricIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .metric-item {
+      animation: metricIn 0.36s cubic-bezier(0.33, 1, 0.68, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .metric-item { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  ]]></style>
+
+  <g clip-path="url(#clipOv)">
+    <rect x="0" y="0" width="412" height="238" fill="url(#bgOv)" />
+    <line x1="20" y1="1.2" x2="392" y2="1.2" stroke="rgba(255, 255, 255, 0.90)" stroke-width="1" />
+  </g>
+  <rect x="0.5" y="0.5" width="411" height="237" rx="16" stroke="rgba(15, 23, 42, 0.11)" stroke-width="1" />
+
+  <text x="26" y="34" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#475569">ACTIVITY LEDGER</text>
+  <text x="386" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748B">SINCE 2025 · 9 FOLLOWERS</text>
+  <line x1="26" y1="48" x2="386" y2="48" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+
+  
+        <g class="metric-item" style="animation-delay: 0.32s;">
+          <rect x="26" y="64" width="172" height="48" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+          <rect x="26" y="75" width="2.5" height="26" rx="1.25" fill="#0284C7" />
+          <g transform="translate(38, 73) scale(0.58)">
+            <path d="M5 12h14M12 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <text x="56" y="82" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#475569">COMMITS</text>
+          <text x="40" y="104" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18.5" font-weight="700" fill="#0F172A">654</text>
+          <text x="188" y="103" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">Past 12 months</text>
+        </g>
+      
+        <g class="metric-item" style="animation-delay: 0.41s;">
+          <rect x="214" y="64" width="172" height="48" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+          <rect x="214" y="75" width="2.5" height="26" rx="1.25" fill="#4F46E5" />
+          <g transform="translate(226, 73) scale(0.58)">
+            <path d="M6 5v14M18 9v10M6 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM14 6h2a2 2 0 0 1 2 2v1" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <text x="244" y="82" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#475569">PULL REQUESTS</text>
+          <text x="228" y="104" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18.5" font-weight="700" fill="#0F172A">117</text>
+          <text x="376" y="103" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">Opened &amp; merged</text>
+        </g>
+      
+        <g class="metric-item" style="animation-delay: 0.5s;">
+          <rect x="26" y="122" width="172" height="48" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+          <rect x="26" y="133" width="2.5" height="26" rx="1.25" fill="#E11D48" />
+          <g transform="translate(38, 131) scale(0.58)">
+            <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 5v5m0 3.5h.01" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <text x="56" y="140" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#475569">ISSUES</text>
+          <text x="40" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18.5" font-weight="700" fill="#0F172A">96</text>
+          <text x="188" y="161" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">Tracked &amp; filed</text>
+        </g>
+      
+        <g class="metric-item" style="animation-delay: 0.59s;">
+          <rect x="214" y="122" width="172" height="48" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+          <rect x="214" y="133" width="2.5" height="26" rx="1.25" fill="#D97706" />
+          <g transform="translate(226, 131) scale(0.58)">
+            <path d="M12 3l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8L6.7 19.5l1-6-4.3-4.2 6-.9L12 3z" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <text x="244" y="140" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#475569">STARS EARNED</text>
+          <text x="228" y="162" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18.5" font-weight="700" fill="#0F172A">42</text>
+          <text x="376" y="161" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">Across owned repos</text>
+        </g>
+      
+        <g class="metric-item" style="animation-delay: 0.68s;">
+          <rect x="26" y="180" width="172" height="48" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+          <rect x="26" y="191" width="2.5" height="26" rx="1.25" fill="#059669" />
+          <g transform="translate(38, 189) scale(0.58)">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5v-11zM4 17.5A2.5 2.5 0 0 1 6.5 15H20" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <text x="56" y="198" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#475569">ORIGINAL REPOS</text>
+          <text x="40" y="220" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18.5" font-weight="700" fill="#0F172A">31</text>
+          <text x="188" y="219" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">Non-fork sources</text>
+        </g>
+      
+        <g class="metric-item" style="animation-delay: 0.77s;">
+          <rect x="214" y="180" width="172" height="48" rx="10" fill="rgba(241, 245, 249, 0.72)" stroke="rgba(15, 23, 42, 0.08)" stroke-width="1" />
+          <rect x="214" y="191" width="2.5" height="26" rx="1.25" fill="#0284C7" />
+          <g transform="translate(226, 189) scale(0.58)">
+            <path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g>
+          <text x="244" y="198" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#475569">LONGEST STREAK</text>
+          <text x="228" y="220" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18.5" font-weight="700" fill="#0F172A">12d</text>
+          <text x="376" y="219" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.5" fill="#64748B">84 active days</text>
+        </g>
+      
+</svg>
