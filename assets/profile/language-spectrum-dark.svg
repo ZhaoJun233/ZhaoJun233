@@ -57,49 +57,49 @@
   <!-- 100% stacked bar -->
   <rect x="26" y="62" width="360" height="12" rx="6" fill="rgba(148, 163, 184, 0.14)" />
   <g clip-path="url(#stackRevealClip)">
-    <rect x="26" y="62" width="240.54" height="12" rx="3" fill="#38BDF8" /><rect x="268.54" y="62" width="70.99" height="12" rx="1.5" fill="#818CF8" /><rect x="341.54" y="62" width="18.32" height="12" rx="1.5" fill="#34D399" /><rect x="361.86" y="62" width="8.8" height="12" rx="1.5" fill="#FBBF24" /><rect x="372.66" y="62" width="5.25" height="12" rx="1.5" fill="#FB7185" /><rect x="379.91" y="62" width="6.09" height="12" rx="3" fill="#64748B" />
+    <rect x="26" y="62" width="202.63" height="12" rx="3" fill="#38BDF8" /><rect x="230.63" y="62" width="59.16" height="12" rx="1.5" fill="#818CF8" /><rect x="291.79" y="62" width="42.72" height="12" rx="1.5" fill="#34D399" /><rect x="336.51" y="62" width="17.18" height="12" rx="1.5" fill="#FBBF24" /><rect x="355.68" y="62" width="14.98" height="12" rx="1.5" fill="#FB7185" /><rect x="372.66" y="62" width="13.34" height="12" rx="3" fill="#64748B" />
   </g>
 
   <!-- Detailed rows -->
   
         <g>
           <circle cx="31" cy="98" r="3.5" fill="#38BDF8" />
-          <text x="42" y="101.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">TypeScript</text>
+          <text x="42" y="101.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">C#</text>
           <rect x="128" y="94" width="204" height="8" rx="4" fill="rgba(148, 163, 184, 0.14)" />
-          <rect class="lang-fill" x="128" y="94" width="140.2" height="8" rx="4" fill="#38BDF8" style="animation-delay: 0.4s;" />
-          <text class="pct-fade" x="386" y="101.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.05s;">68.7%</text>
+          <rect class="lang-fill" x="128" y="94" width="118.11" height="8" rx="4" fill="#38BDF8" style="animation-delay: 0.4s;" />
+          <text class="pct-fade" x="386" y="101.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.05s;">57.9%</text>
         </g>
       
         <g>
           <circle cx="31" cy="121.5" r="3.5" fill="#818CF8" />
-          <text x="42" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">C#</text>
+          <text x="42" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">TypeScript</text>
           <rect x="128" y="117.5" width="204" height="8" rx="4" fill="rgba(148, 163, 184, 0.14)" />
-          <rect class="lang-fill" x="128" y="117.5" width="41.38" height="8" rx="4" fill="#818CF8" style="animation-delay: 0.56s;" />
-          <text class="pct-fade" x="386" y="125" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.21s;">20.3%</text>
+          <rect class="lang-fill" x="128" y="117.5" width="34.48" height="8" rx="4" fill="#818CF8" style="animation-delay: 0.56s;" />
+          <text class="pct-fade" x="386" y="125" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.21s;">16.9%</text>
         </g>
       
         <g>
           <circle cx="31" cy="145" r="3.5" fill="#34D399" />
           <text x="42" y="148.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">Python</text>
           <rect x="128" y="141" width="204" height="8" rx="4" fill="rgba(148, 163, 184, 0.14)" />
-          <rect class="lang-fill" x="128" y="141" width="10.68" height="8" rx="4" fill="#34D399" style="animation-delay: 0.72s;" />
-          <text class="pct-fade" x="386" y="148.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.37s;">5.2%</text>
+          <rect class="lang-fill" x="128" y="141" width="24.9" height="8" rx="4" fill="#34D399" style="animation-delay: 0.72s;" />
+          <text class="pct-fade" x="386" y="148.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.37s;">12.2%</text>
         </g>
       
         <g>
           <circle cx="31" cy="168.5" r="3.5" fill="#FBBF24" />
           <text x="42" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">JavaScript</text>
           <rect x="128" y="164.5" width="204" height="8" rx="4" fill="rgba(148, 163, 184, 0.14)" />
-          <rect class="lang-fill" x="128" y="164.5" width="8" height="8" rx="4" fill="#FBBF24" style="animation-delay: 0.88s;" />
-          <text class="pct-fade" x="386" y="172" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.53s;">2.5%</text>
+          <rect class="lang-fill" x="128" y="164.5" width="10.01" height="8" rx="4" fill="#FBBF24" style="animation-delay: 0.88s;" />
+          <text class="pct-fade" x="386" y="172" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.53s;">4.9%</text>
         </g>
       
         <g>
           <circle cx="31" cy="192" r="3.5" fill="#FB7185" />
           <text x="42" y="195.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">Vue</text>
           <rect x="128" y="188" width="204" height="8" rx="4" fill="rgba(148, 163, 184, 0.14)" />
-          <rect class="lang-fill" x="128" y="188" width="8" height="8" rx="4" fill="#FB7185" style="animation-delay: 1.04s;" />
-          <text class="pct-fade" x="386" y="195.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.69s;">1.5%</text>
+          <rect class="lang-fill" x="128" y="188" width="8.73" height="8" rx="4" fill="#FB7185" style="animation-delay: 1.04s;" />
+          <text class="pct-fade" x="386" y="195.5" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.69s;">4.3%</text>
         </g>
       
         <g>
@@ -107,7 +107,7 @@
           <text x="42" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#F1F5F9">Other</text>
           <rect x="128" y="211.5" width="204" height="8" rx="4" fill="rgba(148, 163, 184, 0.14)" />
           <rect class="lang-fill" x="128" y="211.5" width="8" height="8" rx="4" fill="#64748B" style="animation-delay: 1.2s;" />
-          <text class="pct-fade" x="386" y="219" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.85s;">1.7%</text>
+          <text class="pct-fade" x="386" y="219" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" fill="#94A3B8" style="animation-delay: 1.85s;">3.8%</text>
         </g>
       
 </svg>
