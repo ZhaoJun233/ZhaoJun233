@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Minimalist Editorial GitHub Profile Telemetry SVG Generator
- * Single unified 6-column Swiss-grid architectural canvas (Dark & Light)
+ * Shared desktop and mobile layouts (Dark & Light)
  *
  * Motion choreography ported from Motion Prompt (MIT License (c) 2026 Shohei Ohtaki):
  *   - Motion Prompt #004 (Line draw) · https://showheyohtaki.github.io/motion-prompt/#004
@@ -49,7 +49,7 @@ const THEMES = {
     baseline: "rgba(240, 246, 252, 0.16)",
     textPrimary: "#F3F6FA",
     textSecondary: "#9CA7B8",
-    textMuted: "#606D7E",
+    textMuted: "#96A8BD",
     accent: "#58B4FF",
     areaTopOpacity: 0.14,
     dotInner: "#0D1117",
@@ -72,7 +72,7 @@ const THEMES = {
     baseline: "rgba(15, 23, 42, 0.18)",
     textPrimary: "#0F172A",
     textSecondary: "#475569",
-    textMuted: "#8290A2",
+    textMuted: "#546B82",
     accent: "#0F6CBD",
     areaTopOpacity: 0.10,
     dotInner: "#FFFFFF",
@@ -327,28 +327,45 @@ function buildSmoothCurve(points, minY, maxY) {
   return { d, length: Math.ceil(length) };
 }
 
-/**
- * Unified Minimalist Editorial Telemetry Sheet (888 x 516)
- * 6-column Swiss Grid:
- *   Margins: 48px L/R, 46px T/B
- *   Cols 0..5 x-starts: 48, 184, 320, 456, 592, 728 (colW 112, gutter 24)
- *   Left column:  48..416 (368px)
- *   Right column: 456..840 (384px = 24 * 16px exact)
- */
-function renderTelemetrySheet(data, t) {
-  const W = 888;
-  const H = 516;
-  const M = 48;
-  const RIGHT = W - M; // 840
-  const COL_RIGHT_X = 456; // exact start of Col 3
-  const LEFT_END = 416; // 40px open channel before Col 3
+// GitHub rewrites color-scheme sources, so the narrow SVG handles its own colors.
+function mobileTheme() {
+  const theme = { name: "mobile" };
+  const overrides = [];
+  function variable(key, light, dark) {
+    overrides.push(`--${key}: ${dark};`);
+    return `var(--${key}, ${light})`;
+  }
 
-  // ── Zone 1 (Right): 12-Month Contribution Curve (#004 Line draw) ──
+  for (const [key, light] of Object.entries(THEMES.light)) {
+    if (key === "name") continue;
+    const dark = THEMES.dark[key];
+    theme[key] = Array.isArray(light)
+      ? light.map((value, i) => variable(key + i, value, dark[i]))
+      : variable(key, light, dark);
+  }
+  theme.css = `@media (prefers-color-scheme: dark) {
+      :root { ${overrides.join(" ")} }
+    }`;
+  return theme;
+}
+
+function renderTelemetrySheet(data, t) {
+  const mobile = t.name === "mobile";
+  const W = mobile ? 432 : 888;
+  const H = mobile ? 680 : 516;
+  const M = mobile ? 24 : 48;
+  const RIGHT = W - M;
+  const COL_RIGHT_X = mobile ? M : 456;
+  const LEFT_END = mobile ? RIGHT : 416;
+  const labelSize = mobile ? 14 : 12;
+  const dividers = mobile ? [206, 364, 517] : [236, 338];
+
+  // Monthly contributions (#004)
   const chartX0 = COL_RIGHT_X;
   const chartX1 = RIGHT;
   const chartW = chartX1 - chartX0; // 384
-  const chartTop = 88;
-  const chartBottom = 186;
+  const chartTop = mobile ? 66 : 88;
+  const chartBottom = chartTop + 98;
   const chartH = chartBottom - chartTop; // 98
 
   const months = data.monthly;
@@ -377,7 +394,7 @@ function renderTelemetrySheet(data, t) {
   const peakPlaceLeft = peak[0] > chartX0 + chartW * 0.55;
   const peakLabelX = peakPlaceLeft ? peak[0] - 16 : peak[0] + 16;
   const peakLabelAnchor = peakPlaceLeft ? "end" : "start";
-  const peakLabelY = Math.max(82, Math.min(peak[1] + 3.5, chartBottom - 20));
+  const peakLabelY = Math.max(chartTop - 6, Math.min(peak[1] + 3.5, chartBottom - 20));
 
   const gridLines = [0.5, 1]
     .map((f) => {
@@ -392,12 +409,12 @@ function renderTelemetrySheet(data, t) {
       const x = round(pts[i][0]);
       const isPeak = i === peakIdx;
       const anchor = i === 0 ? "start" : "middle";
-      return `<text x="${x}" y="206" text-anchor="${anchor}" font-family="${FONT_MONO}" font-size="9.5" font-weight="${isPeak ? "600" : "400"}" fill="${isPeak ? t.accent : t.textMuted}">${esc(m.label)}</text>`;
+      return `<text x="${x}" y="${chartBottom + 20}" text-anchor="${anchor}" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="${isPeak ? "600" : "400"}" fill="${isPeak ? t.accent : t.textMuted}">${esc(m.label)}</text>`;
     })
+    .filter(Boolean)
     .join("\n    ");
 
-  // ── Zone 2: 6-Column Open Typographic KPI Strip ──
-  const colStarts = [48, 184, 320, 456, 592, 728];
+  // Activity metrics
   const kpis = [
     { label: "COMMITS", value: fmtNum(data.commits) },
     { label: "PULL REQUESTS", value: fmtNum(data.prs) },
@@ -409,20 +426,21 @@ function renderTelemetrySheet(data, t) {
 
   const kpiSvg = kpis
     .map((item, idx) => {
-      const x = colStarts[idx];
+      const x = M + 136 * (mobile ? idx % 3 : idx);
+      const y = mobile ? 236 + Math.floor(idx / 3) * 72 : 274;
       const delay = round(0.55 + idx * 0.06, 2);
       return `
     <g class="kpi-item" style="animation-delay: ${delay}s;">
-      <text x="${x}" y="274" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" letter-spacing="1.4" fill="${t.textMuted}">${item.label}</text>
-      <text x="${x}" y="311" font-family="${FONT_SANS}" font-size="28" font-weight="600" letter-spacing="-0.8" fill="${t.textPrimary}">${esc(item.value)}</text>
+      <text x="${x}" y="${y}" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="500" letter-spacing="0.5" fill="${t.textMuted}">${item.label}</text>
+      <text x="${x}" y="${y + 35}" font-family="${FONT_SANS}" font-size="28" font-weight="600" letter-spacing="-0.8" fill="${t.textPrimary}">${esc(item.value)}</text>
     </g>`;
     })
     .join("");
 
-  // ── Zone 3 (Left): Languages 100% Stacked Bar (#232) + Clean 2x3 Legend ──
+  // Language distribution (#232)
   const langBarX = M;
-  const langBarW = LEFT_END - M; // 368
-  const langBarY = 390;
+  const langBarW = LEFT_END - M;
+  const langBarY = mobile ? 416 : 390;
   const langBarH = 7;
   const langs = data.languages.slice(0, 6);
   const segGap = 2;
@@ -455,26 +473,25 @@ function renderTelemetrySheet(data, t) {
     { x: M, endX: M + 170 },
     { x: M + 198, endX: LEFT_END },
   ];
-  const legendRowsY = [421, 444, 467];
 
   const legendSvg = langs
     .map((lang, idx) => {
       const colIdx = idx % 2;
       const rowIdx = Math.floor(idx / 2);
       const { x, endX } = legendCols[colIdx];
-      const y = legendRowsY[rowIdx];
+      const y = langBarY + 31 + rowIdx * 23;
       const col = t.langTones[idx % t.langTones.length];
       const delay = round(1.30 + idx * 0.04, 2);
       return `
     <g class="legend-fade" style="animation-delay: ${delay}s;">
       <circle cx="${x + 3.5}" cy="${y - 3.5}" r="3" fill="${col}" />
-      <text x="${x + 14}" y="${y}" font-family="${FONT_SANS}" font-size="11.5" font-weight="500" fill="${idx === 0 ? t.textPrimary : t.textSecondary}">${esc(lang.name)}</text>
-      <text x="${endX}" y="${y}" text-anchor="end" font-family="${FONT_MONO}" font-size="10.5" font-weight="500" fill="${t.textMuted}">${lang.pct.toFixed(1)}%</text>
+      <text x="${x + 14}" y="${y}" font-family="${FONT_SANS}" font-size="${labelSize + 1}" font-weight="500" fill="${idx === 0 ? t.textPrimary : t.textSecondary}">${esc(lang.name)}</text>
+      <text x="${endX}" y="${y}" text-anchor="end" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="500" fill="${t.textMuted}">${lang.pct.toFixed(1)}%</text>
     </g>`;
     })
     .join("");
 
-  // ── Zone 3 (Right): 24H Coding Rhythm Silhouette (#230 bar timing) ──
+  // Hourly commit activity (#230)
   const buckets = data.hourBuckets;
   const maxHourVal = Math.max(...buckets, 1);
   let peakHour = 0;
@@ -487,8 +504,8 @@ function renderTelemetrySheet(data, t) {
   const rhyW = rhyX1 - rhyX0; // 384 = 24 * 16 exact
   const rhySlot = rhyW / 24; // 16
   const rhyBw = 8;
-  const rhyTop = 392;
-  const rhyFloor = 450;
+  const rhyTop = mobile ? 571 : 392;
+  const rhyFloor = rhyTop + 58;
   const rhyH = rhyFloor - rhyTop; // 58
 
   const barsSvg = buckets
@@ -501,11 +518,11 @@ function renderTelemetrySheet(data, t) {
       const fill = isPeak ? t.barPeak : v >= maxHourVal * 0.5 ? t.barActive : t.barLow;
       const delay = round(0.95 + h * 0.025, 3);
       const peakDot = isPeak
-        ? `<circle class="peak-dot-fade" cx="${round(cx)}" cy="${round(by - 6)}" r="2" fill="${t.accent}" />`
+        ? `
+      <circle class="peak-dot-fade" cx="${round(cx)}" cy="${round(by - 6)}" r="2" fill="${t.accent}" />`
         : "";
       return `
-      <rect class="rhy-bar" x="${bx}" y="${by}" width="${rhyBw}" height="${bh}" rx="2" fill="${fill}" style="animation-delay: ${delay}s;" />
-      ${peakDot}`;
+      <rect class="rhy-bar" x="${bx}" y="${by}" width="${rhyBw}" height="${bh}" rx="2" fill="${fill}" style="animation-delay: ${delay}s;" />${peakDot}`;
     })
     .join("");
 
@@ -515,7 +532,7 @@ function renderTelemetrySheet(data, t) {
       const cx = round(rhyX0 + rhySlot * (h + 0.5));
       const anchor = h === 0 ? "start" : h === 23 ? "end" : "middle";
       const tx = h === 0 ? rhyX0 : h === 23 ? rhyX1 : cx;
-      return `<text x="${tx}" y="467" text-anchor="${anchor}" font-family="${FONT_MONO}" font-size="9.5" fill="${t.textMuted}">${String(h).padStart(2, "0")}</text>`;
+      return `<text x="${tx}" y="${rhyFloor + 20}" text-anchor="${anchor}" font-family="${FONT_MONO}" font-size="${labelSize}" fill="${t.textMuted}">${String(h).padStart(2, "0")}</text>`;
     })
     .join("\n    ");
 
@@ -562,7 +579,7 @@ function renderTelemetrySheet(data, t) {
     </clipPath>
   </defs>
 
-  <style><![CDATA[
+  <style><![CDATA[${t.css ? `\n    ${t.css}` : ""}
     /* #005 Mask reveal (play once and stay: rule 0.08-0.48s eIO, title 0.22-0.87s eOut5, sub 0.38-0.98s eOut5) */
     @keyframes ruleExpand {
       from { transform: scaleX(0); }
@@ -680,10 +697,10 @@ function renderTelemetrySheet(data, t) {
   </g>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" stroke="${t.border}" stroke-width="1" />
 
-  <!-- ═══ ZONE 1: MASTHEAD & 12-MONTH CONTRIBUTION CADENCE ═══ -->
-  <g>
-    <!-- Left Masthead -->
-    <text x="${M}" y="58" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" letter-spacing="1.8" fill="${t.textMuted}">PROFILE · SINCE ${data.sinceYear} · UTC+${UTC_OFFSET}</text>
+  ${dividers.map(y => `<line x1="${M}" y1="${y}" x2="${RIGHT}" y2="${y}" stroke="${t.divider}" />`).join("\n  ")}
+
+${mobile ? "" : `  <g>
+    <text x="${M}" y="58" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="500" letter-spacing="1" fill="${t.textMuted}">PROFILE · SINCE ${data.sinceYear} · UTC+${UTC_OFFSET}</text>
 
     <g clip-path="url(#clipTitleUp)">
       <text class="mask-title" x="${M}" y="114" font-family="${FONT_SANS}" font-size="38" font-weight="700" letter-spacing="-1.2" fill="${t.textPrimary}">${esc(data.login)}</text>
@@ -698,10 +715,10 @@ function renderTelemetrySheet(data, t) {
     <g class="meta-fade">
       <text x="${M}" y="206" font-family="${FONT_MONO}" font-size="11" fill="${t.textMuted}"><tspan font-family="${FONT_SANS}" font-size="11.5" font-weight="500">${esc(DISPLAY_ALIAS)}</tspan><tspan dx="10">·</tspan><tspan dx="10" font-weight="500" fill="${t.accent}">${esc(SITE_LABEL)}</tspan><tspan dx="10">·</tspan><tspan dx="10" font-size="10.5">${data.followers} followers</tspan></text>
     </g>
-
-    <!-- Right 12-Month Contribution Curve -->
-    <text x="${chartX0}" y="58" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" letter-spacing="1.6" fill="${t.textMuted}">12-MONTH ACTIVITY</text>
-    <text x="${chartX1}" y="58" text-anchor="end" font-family="${FONT_MONO}" font-size="10" fill="${t.textMuted}"><tspan font-weight="700" fill="${t.textPrimary}">${fmtNum(data.totalContributions)}</tspan> contributions · ${data.activeDays}d</text>
+  </g>`}
+  <g>
+    <text x="${chartX0}" y="${chartTop - 30}" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="500" letter-spacing="0.5" fill="${t.textMuted}">12-MONTH ACTIVITY</text>
+    <text x="${chartX1}" y="${chartTop - 30}" text-anchor="end" font-family="${FONT_MONO}" font-size="${labelSize}" fill="${t.textMuted}"><tspan font-weight="700" fill="${t.textPrimary}">${fmtNum(data.totalContributions)}</tspan> contributions · ${data.activeDays}d</text>
 
     ${gridLines}
     <line x1="${chartX0}" y1="${chartBottom}" x2="${chartX1}" y2="${chartBottom}" stroke="${t.baseline}" stroke-width="1" />
@@ -715,36 +732,25 @@ function renderTelemetrySheet(data, t) {
     <!-- Minimal peak emphasis (#004) -->
     <circle class="peak-label" cx="${round(peak[0])}" cy="${round(peak[1])}" r="3.4" fill="${t.accent}" stroke="${t.dotInner}" stroke-width="1.6" />
     <circle class="peak-ring" cx="${round(peak[0])}" cy="${round(peak[1])}" r="${ringR}" stroke="${t.accent}" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" transform="rotate(-90 ${round(peak[0])} ${round(peak[1])})" />
-    <text class="peak-label" x="${round(peakLabelX)}" y="${round(peakLabelY)}" text-anchor="${peakLabelAnchor}" font-family="${FONT_MONO}" font-size="10" font-weight="600" fill="${t.textPrimary}">${esc(peakMonth.label)} · ${fmtNum(peakMonth.count)}</text>
+    <text class="peak-label" x="${round(peakLabelX)}" y="${round(peakLabelY)}" text-anchor="${peakLabelAnchor}" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="600" fill="${t.textPrimary}">${esc(peakMonth.label)} · ${fmtNum(peakMonth.count)}</text>
 
     ${monthLabels}
   </g>
 
-  <!-- Architectural Divider 1 -->
-  <line x1="${M}" y1="236" x2="${RIGHT}" y2="236" stroke="${t.divider}" stroke-width="1" />
-
-  <!-- ═══ ZONE 2: MONUMENTAL KPI STRIP (6-COLUMN SWISS GRID) ═══ -->
   <g>${kpiSvg}
   </g>
 
-  <!-- Architectural Divider 2 -->
-  <line x1="${M}" y1="338" x2="${RIGHT}" y2="338" stroke="${t.divider}" stroke-width="1" />
-
-  <!-- ═══ ZONE 3: LANGUAGES & 24H CODING RHYTHM ═══ -->
   <g>
-    <!-- Bottom Left: Languages (#232 100% stacked bar) -->
-    <text x="${M}" y="370" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" letter-spacing="1.6" fill="${t.textMuted}">LANGUAGES</text>
-    <text x="${LEFT_END}" y="370" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" fill="${t.textMuted}">OWNED REPOS</text>
+    <text x="${M}" y="${langBarY - 20}" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="500" letter-spacing="0.5" fill="${t.textMuted}">LANGUAGES</text>
+    <text x="${LEFT_END}" y="${langBarY - 20}" text-anchor="end" font-family="${FONT_MONO}" font-size="${labelSize}" fill="${t.textMuted}">OWNED REPOS</text>
 
     <rect x="${langBarX}" y="${langBarY}" width="${langBarW}" height="${langBarH}" rx="3.5" fill="${t.track}" />
     <g clip-path="url(#clipLangStack)">
       ${stackedSegments}
-    </g>
-    ${legendSvg}
+    </g>${legendSvg}
 
-    <!-- Bottom Right: 24H Coding Rhythm (#230 bar timing) -->
-    <text x="${rhyX0}" y="370" font-family="${FONT_MONO}" font-size="9.5" font-weight="500" letter-spacing="1.6" fill="${t.textMuted}">CODING RHYTHM · UTC+${UTC_OFFSET}</text>
-    <text x="${rhyX1}" y="370" text-anchor="end" font-family="${FONT_MONO}" font-size="9.5" fill="${t.textMuted}">PEAK <tspan font-weight="700" fill="${t.accent}">${String(peakHour).padStart(2, "0")}:00</tspan></text>
+    <text x="${rhyX0}" y="${rhyTop - 22}" font-family="${FONT_MONO}" font-size="${labelSize}" font-weight="500" letter-spacing="0.5" fill="${t.textMuted}">CODING RHYTHM · UTC+${UTC_OFFSET}</text>
+    <text x="${rhyX1}" y="${rhyTop - 22}" text-anchor="end" font-family="${FONT_MONO}" font-size="${labelSize}" fill="${t.textMuted}">PEAK <tspan font-weight="700" fill="${t.accent}">${String(peakHour).padStart(2, "0")}:00</tspan></text>
 
     <line x1="${rhyX0}" y1="${rhyFloor}" x2="${rhyX1}" y2="${rhyFloor}" stroke="${t.baseline}" stroke-width="1" />
     <g>${barsSvg}
@@ -758,16 +764,14 @@ async function main() {
   const data = await fetchTelemetry(USERNAME);
   await fs.mkdir(OUT_DIR, { recursive: true });
 
-  const outputs = [];
-  for (const theme of Object.values(THEMES)) {
-    const fileName = `telemetry-${theme.name}.svg`;
-    const target = path.join(OUT_DIR, fileName);
+  const themes = [THEMES.dark, THEMES.light, mobileTheme()];
+  for (const theme of themes) {
+    const target = path.join(OUT_DIR, `telemetry-${theme.name}.svg`);
     await fs.writeFile(target, renderTelemetrySheet(data, theme), "utf8");
-    outputs.push(target);
   }
 
   console.log(
-    `Generated ${outputs.length} SVGs for ${data.login} (${data.totalContributions} contributions, ${data.sampledCommits} sampled commits).`
+    `Generated ${themes.length} SVGs for ${data.login} (${data.totalContributions} contributions, ${data.sampledCommits} sampled commits).`
   );
 }
 
