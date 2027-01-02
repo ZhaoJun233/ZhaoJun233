@@ -2,7 +2,7 @@
 <!-- Motion Prompt #005 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#005 -->
 <!-- Motion Prompt #230 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#230 -->
 <!-- Motion Prompt #232 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#232 -->
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="680" viewBox="0 0 432 680" fill="none" role="img" aria-label="ZhaoJun233 GitHub telemetry overview, updated 2027-01-01">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="680" viewBox="0 0 432 680" fill="none" role="img" aria-label="ZhaoJun233 GitHub telemetry overview, updated 2027-01-02">
   <defs>
     <linearGradient id="sheetBg" x1="0" y1="0" x2="432" y2="680" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="var(--bgStart, #FFFFFF)" />
@@ -72,7 +72,7 @@
 
     /* #004 Line draw (play once and stay: curve 0.35-1.70s eIO, peak ring 1.72-2.22s eIO) */
     @keyframes drawCurve {
-      from { stroke-dashoffset: 489; }
+      from { stroke-dashoffset: 488; }
       to { stroke-dashoffset: 0; }
     }
     @keyframes sweepX {
@@ -89,7 +89,7 @@
       to { opacity: 1; }
     }
     .curve-draw {
-      stroke-dasharray: 489;
+      stroke-dasharray: 488;
       animation: drawCurve 1.35s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
     }
     .area-sweep {
@@ -169,17 +169,17 @@
 
   <g>
     <text x="24" y="36" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" letter-spacing="0.5" fill="var(--textMuted, #546B82)">12-MONTH ACTIVITY</text>
-    <text x="408" y="36" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="var(--textMuted, #546B82)"><tspan font-weight="700" fill="var(--textPrimary, #0F172A)">515</tspan> contributions · 83d</text>
+    <text x="408" y="36" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" fill="var(--textMuted, #546B82)"><tspan font-weight="700" fill="var(--textPrimary, #0F172A)">518</tspan> contributions · 83d</text>
 
     <line x1="24" y1="115" x2="408" y2="115" stroke="var(--grid, rgba(15, 23, 42, 0.055))" stroke-width="1" />
     <line x1="24" y1="66" x2="408" y2="66" stroke="var(--grid, rgba(15, 23, 42, 0.055))" stroke-width="1" />
     <line x1="24" y1="164" x2="408" y2="164" stroke="var(--baseline, rgba(15, 23, 42, 0.18))" stroke-width="1" />
 
     <g clip-path="url(#clipAreaSweep)">
-      <path class="area-fade" d="M 24 164 C 29.82 164, 47.27 164, 58.91 164 C 70.55 164, 82.18 164, 93.82 164 C 105.45 163.93, 117.09 163.93, 128.73 163.61 C 140.36 163.28, 152 162.56, 163.64 162.04 C 175.27 161.52, 186.91 160.21, 198.55 160.47 C 210.18 160.73, 221.82 164, 233.45 163.61 C 245.09 159.82, 256.73 142.05, 268.36 137.74 C 280 133.42, 291.64 141.46, 303.27 137.74 C 314.91 134.01, 326.55 126.56, 338.18 115.39 C 349.82 104.22, 361.45 65, 373.09 70.7 C 384.73 78.61, 402.18 147.47, 408 162.82 L 408 164 L 24 164 Z" fill="url(#areaGrad)" />
+      <path class="area-fade" d="M 24 164 C 29.82 164, 47.27 164, 58.91 164 C 70.55 164, 82.18 164, 93.82 164 C 105.45 163.93, 117.09 163.93, 128.73 163.61 C 140.36 163.28, 152 162.56, 163.64 162.04 C 175.27 161.52, 186.91 160.21, 198.55 160.47 C 210.18 160.73, 221.82 164, 233.45 163.61 C 245.09 159.82, 256.73 142.05, 268.36 137.74 C 280 133.42, 291.64 141.46, 303.27 137.74 C 314.91 134.01, 326.55 126.56, 338.18 115.39 C 349.82 104.22, 361.45 65, 373.09 70.7 C 384.73 78.41, 402.18 146.49, 408 161.65 L 408 164 L 24 164 Z" fill="url(#areaGrad)" />
     </g>
 
-    <path class="curve-draw" d="M 24 164 C 29.82 164, 47.27 164, 58.91 164 C 70.55 164, 82.18 164, 93.82 164 C 105.45 163.93, 117.09 163.93, 128.73 163.61 C 140.36 163.28, 152 162.56, 163.64 162.04 C 175.27 161.52, 186.91 160.21, 198.55 160.47 C 210.18 160.73, 221.82 164, 233.45 163.61 C 245.09 159.82, 256.73 142.05, 268.36 137.74 C 280 133.42, 291.64 141.46, 303.27 137.74 C 314.91 134.01, 326.55 126.56, 338.18 115.39 C 349.82 104.22, 361.45 65, 373.09 70.7 C 384.73 78.61, 402.18 147.47, 408 162.82" stroke="var(--accent, #0F6CBD)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="curve-draw" d="M 24 164 C 29.82 164, 47.27 164, 58.91 164 C 70.55 164, 82.18 164, 93.82 164 C 105.45 163.93, 117.09 163.93, 128.73 163.61 C 140.36 163.28, 152 162.56, 163.64 162.04 C 175.27 161.52, 186.91 160.21, 198.55 160.47 C 210.18 160.73, 221.82 164, 233.45 163.61 C 245.09 159.82, 256.73 142.05, 268.36 137.74 C 280 133.42, 291.64 141.46, 303.27 137.74 C 314.91 134.01, 326.55 126.56, 338.18 115.39 C 349.82 104.22, 361.45 65, 373.09 70.7 C 384.73 78.41, 402.18 146.49, 408 161.65" stroke="var(--accent, #0F6CBD)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
     <!-- Minimal peak emphasis (#004) -->
     <circle class="peak-label" cx="373.09" cy="70.7" r="3.4" fill="var(--accent, #0F6CBD)" stroke="var(--dotInner, #FFFFFF)" stroke-width="1.6" />
@@ -197,7 +197,7 @@
   <g>
     <g class="kpi-item" style="animation-delay: 0.55s;">
       <text x="24" y="236" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" letter-spacing="0.5" fill="var(--textMuted, #546B82)">COMMITS</text>
-      <text x="24" y="271" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="600" letter-spacing="-0.8" fill="var(--textPrimary, #0F172A)">211</text>
+      <text x="24" y="271" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="600" letter-spacing="-0.8" fill="var(--textPrimary, #0F172A)">214</text>
     </g>
     <g class="kpi-item" style="animation-delay: 0.61s;">
       <text x="160" y="236" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" letter-spacing="0.5" fill="var(--textMuted, #546B82)">PULL REQUESTS</text>
@@ -227,42 +227,42 @@
 
     <rect x="24" y="416" width="384" height="7" rx="3.5" fill="var(--track, rgba(15, 23, 42, 0.07))" />
     <g clip-path="url(#clipLangStack)">
-      <rect x="24" y="416" width="140.96" height="7" rx="1.5" fill="var(--langTones0, #0F6CBD)" />
-      <rect x="166.96" y="416" width="98.51" height="7" rx="1.5" fill="var(--langTones1, #5B9BF0)" />
-      <rect x="267.47" y="416" width="62.95" height="7" rx="1.5" fill="var(--langTones2, #334155)" />
-      <rect x="332.41" y="416" width="24.74" height="7" rx="1.5" fill="var(--langTones3, #64748B)" />
-      <rect x="359.15" y="416" width="16.84" height="7" rx="1.5" fill="var(--langTones4, #94A3B8)" />
-      <rect x="377.99" y="416" width="30.01" height="7" rx="1.5" fill="var(--langTones5, #CBD5E1)" />
+      <rect x="24" y="416" width="138.57" height="7" rx="1.5" fill="var(--langTones0, #0F6CBD)" />
+      <rect x="164.57" y="416" width="96.84" height="7" rx="1.5" fill="var(--langTones1, #5B9BF0)" />
+      <rect x="263.41" y="416" width="63.7" height="7" rx="1.5" fill="var(--langTones2, #334155)" />
+      <rect x="329.11" y="416" width="24.32" height="7" rx="1.5" fill="var(--langTones3, #64748B)" />
+      <rect x="355.42" y="416" width="16.55" height="7" rx="1.5" fill="var(--langTones4, #94A3B8)" />
+      <rect x="373.98" y="416" width="34.02" height="7" rx="1.5" fill="var(--langTones5, #CBD5E1)" />
     </g>
     <g class="legend-fade" style="animation-delay: 1.3s;">
       <circle cx="27.5" cy="443.5" r="3" fill="var(--langTones0, #0F6CBD)" />
       <text x="38" y="447" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="var(--textPrimary, #0F172A)">C#</text>
-      <text x="194" y="447" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">37.7%</text>
+      <text x="194" y="447" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">37.1%</text>
     </g>
     <g class="legend-fade" style="animation-delay: 1.34s;">
       <circle cx="225.5" cy="443.5" r="3" fill="var(--langTones1, #5B9BF0)" />
       <text x="236" y="447" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="var(--textSecondary, #475569)">Rust</text>
-      <text x="408" y="447" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">26.3%</text>
+      <text x="408" y="447" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">25.9%</text>
     </g>
     <g class="legend-fade" style="animation-delay: 1.38s;">
       <circle cx="27.5" cy="466.5" r="3" fill="var(--langTones2, #334155)" />
       <text x="38" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="var(--textSecondary, #475569)">TypeScript</text>
-      <text x="194" y="470" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">16.8%</text>
+      <text x="194" y="470" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">17.0%</text>
     </g>
     <g class="legend-fade" style="animation-delay: 1.42s;">
       <circle cx="225.5" cy="466.5" r="3" fill="var(--langTones3, #64748B)" />
       <text x="236" y="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="var(--textSecondary, #475569)">Python</text>
-      <text x="408" y="470" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">6.6%</text>
+      <text x="408" y="470" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">6.5%</text>
     </g>
     <g class="legend-fade" style="animation-delay: 1.46s;">
       <circle cx="27.5" cy="489.5" r="3" fill="var(--langTones4, #94A3B8)" />
       <text x="38" y="493" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="var(--textSecondary, #475569)">JavaScript</text>
-      <text x="194" y="493" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">4.5%</text>
+      <text x="194" y="493" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">4.4%</text>
     </g>
     <g class="legend-fade" style="animation-delay: 1.5s;">
       <circle cx="225.5" cy="489.5" r="3" fill="var(--langTones5, #CBD5E1)" />
       <text x="236" y="493" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500" fill="var(--textSecondary, #475569)">Other</text>
-      <text x="408" y="493" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">8.0%</text>
+      <text x="408" y="493" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" fill="var(--textMuted, #546B82)">9.1%</text>
     </g>
 
     <text x="24" y="549" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="500" letter-spacing="0.5" fill="var(--textMuted, #546B82)">CODING RHYTHM · UTC+8</text>
@@ -285,14 +285,14 @@
       <rect class="rhy-bar" x="220" y="575" width="8" height="54" rx="2" fill="var(--barPeak, #0F6CBD)" style="animation-delay: 1.25s;" />
       <circle class="peak-dot-fade" cx="224" cy="569" r="2" fill="var(--accent, #0F6CBD)" />
       <rect class="rhy-bar" x="236" y="596.6" width="8" height="32.4" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.275s;" />
-      <rect class="rhy-bar" x="252" y="599.3" width="8" height="29.7" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.3s;" />
+      <rect class="rhy-bar" x="252" y="598.4" width="8" height="30.6" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.3s;" />
       <rect class="rhy-bar" x="268" y="607.4" width="8" height="21.6" rx="2" fill="var(--barLow, rgba(15, 23, 42, 0.12))" style="animation-delay: 1.325s;" />
       <rect class="rhy-bar" x="284" y="594.8" width="8" height="34.2" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.35s;" />
       <rect class="rhy-bar" x="300" y="599.3" width="8" height="29.7" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.375s;" />
       <rect class="rhy-bar" x="316" y="599.3" width="8" height="29.7" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.4s;" />
-      <rect class="rhy-bar" x="332" y="603.8" width="8" height="25.2" rx="2" fill="var(--barLow, rgba(15, 23, 42, 0.12))" style="animation-delay: 1.425s;" />
+      <rect class="rhy-bar" x="332" y="602.9" width="8" height="26.1" rx="2" fill="var(--barLow, rgba(15, 23, 42, 0.12))" style="animation-delay: 1.425s;" />
       <rect class="rhy-bar" x="348" y="600.2" width="8" height="28.8" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.45s;" />
-      <rect class="rhy-bar" x="364" y="602" width="8" height="27" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.475s;" />
+      <rect class="rhy-bar" x="364" y="601.1" width="8" height="27.9" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.475s;" />
       <rect class="rhy-bar" x="380" y="594.8" width="8" height="34.2" rx="2" fill="var(--barActive, rgba(15, 23, 42, 0.40))" style="animation-delay: 1.5s;" />
       <rect class="rhy-bar" x="396" y="617.3" width="8" height="11.7" rx="2" fill="var(--barLow, rgba(15, 23, 42, 0.12))" style="animation-delay: 1.525s;" />
     </g>
